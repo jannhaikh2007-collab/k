@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: linear-gradient(to bottom right, #ffe6f0, #ffccd5);
+    font-family: 'Segoe UI', cursive;
+    overflow: hidden;
+  }
+
+  #container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-top: 80px;
+    color: #800040;
+  }
+
+  #letter {
+    display: inline-block;
+    font-size: 22px;
+    max-width: 700px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    text-align: left;
+    margin: auto;
+    background: rgba(255,255,255,0.8);
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,192,203,0.7);
+  }
+
+  #heart {
+    font-size: 60px;
+    margin-top: 20px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); color: #ff1a75; }
+    100% { transform: scale(1); }
+  }
+
+  /* Falling petals */
+  .petal {
+    position: absolute;
+    top: -50px;
+    background: pink;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="bgm" src="love-song.mp3" autoplay loop></audio>
+
+<!-- Falling petals container -->
+<div id="petals"></div>
+
+<!-- Letter -->
+<div id="container">
+  <div id="letter"></div>
+  <div id="heart">❤️</div>
+</div>
+
+<script>
+// === CONFIG ===
+const sentences = [
+  "My dear kharl,",
+  "From the moment we met, you’ve brought light into my oten.",
+  "Every kiss, every bembang, every little thing you do...",
+  "It all makes my heart feel full tank in ways I never thought possible.",
+  "No words will ever be enough to tell you how much you mean to me.",
+  "But I hope this little surprise shows a piece of my heart.",
+  "I love you, always and forever. mwa"
+];
+let index = 0;
+let letterEl = document.getElementById("letter");
+
+function typeSentence(sentence, callback) {
+  let i = 0;
+  let typing = setInterval(() => {
+    letterEl.textContent += sentence.charAt(i);
+    i++;
+    if (i >= sentence.length) {
+      clearInterval(typing);
+      letterEl.textContent += "\n\n";
+      setTimeout(callback, 800);
+    }
+  }, 50);
+}
+
+function typeAllSentences() {
+  if (index < sentences.length) {
+    typeSentence(sentences[index], typeAllSentences);
+    index++;
+  }
+}
+typeAllSentences();
+
+// === PETALS ===
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.classList.add("petal");
+  const size = Math.random() * 15 + 10;
+  petal.style.width = size + "px";
+  petal.style.height = size * 1.5 + "px";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = Math.random() * 5 + 5 + "s";
+  petal.style.background = `rgba(255, ${Math.floor(Math.random()*100+150)}, ${Math.floor(Math.random()*100+150)}, 0.8)`;
+  document.body.appendChild(petal);
+  setTimeout(() => { petal.remove(); }, 10000);
+}
+
+setInterval(createPetal, 300);
+</script>
+</body>
+</html>
